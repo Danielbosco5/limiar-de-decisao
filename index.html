@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare os limiares de uma classificação binária e encontre o melhor F1 no conjunto informado.">
+  <title>Limiar de Decisão · Daniel Bosco</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="analise.js"></script>
+  <script defer src="interface.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="https://github.com/Danielbosco5" class="brand"><i aria-hidden="true"></i>Daniel Bosco</a>
+      <a class="source" href="https://github.com/Danielbosco5/limiar-de-decisao">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>Classificação binária</small>
+        <h1>Limiar de Decisão</h1>
+        <p>Compare os limiares de uma classificação binária e encontre o melhor F1 no conjunto informado.</p>
+      </div>
+      <button id="download" class="light">Baixar resultado ↓</button>
+    </div>
+    <div class="grid">
+      <section class="input">
+        <div class="row">
+          <h2><label for="data">Entrada JSON</label></h2>
+          <button class="link" id="restore">Restaurar exemplo</button>
+        </div>
+        <p>Informe a probabilidade da classe positiva e o rótulo real, zero ou um, para cada exemplo.</p>
+        <textarea id="data" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="error"></textarea>
+        <div id="error" role="alert"></div>
+        <div class="row actions">
+          <input type="file" id="file" accept=".json,application/json" hidden>
+          <button class="light" id="import">Abrir arquivo</button>
+          <button id="run">Analisar →</button>
+        </div>
+        <p class="privacy">Cálculo local no navegador · Ctrl + Enter para analisar</p>
+      </section>
+      <div class="result">
+        <div id="metrics" aria-live="polite"></div>
+        <section>
+          <div class="row">
+            <h2>Melhores limiares por F1</h2>
+            <span id="status" role="status"></span>
+          </div>
+          <div id="chart"></div>
+          <div class="scroll"><table></table></div>
+          <p class="note">A decisão é positiva a partir do limiar, inclusive. Valide o corte escolhido em uma amostra independente.</p>
+        </section>
+      </div>
+    </div>
+    <footer>Exemplo com dados fictícios &nbsp; · &nbsp; <a href="https://github.com/Danielbosco5/limiar-de-decisao#como-funciona">Como funciona ↗</a></footer>
+  </main>
+</body>
+</html>
